@@ -9,19 +9,31 @@ import {
 export const taskStatusSchema = z.enum(TASK_STATUS);
 export const taskPrioritySchema = z.enum(TASK_PRIORITY);
 
-/** タスク作成の入力（docs/06 のバリデーション表に一致） */
-export const createTaskSchema = z.object({
+/**
+ * 作成・更新で共通の検証ルール（docs/06 のバリデーション表に一致）。
+ * 既定値はここに書かない。Zod 4 では .default() 付きの項目は .partial() 後も
+ * 既定値が補われ、部分更新で未指定の項目まで既定値に上書きされてしまうため。
+ */
+const taskFieldsSchema = z.object({
   title: z.string().trim().min(1).max(120),
-  description: z.string().max(2000).default(''),
-  status: taskStatusSchema.default('todo'),
-  priority: taskPrioritySchema.default('medium'),
+  description: z.string().max(2000),
+  status: taskStatusSchema,
+  priority: taskPrioritySchema,
   // ISO 8601 日付文字列（任意）。null で「期限なし」。
-  dueDate: z.string().datetime({ offset: true }).nullable().default(null),
+  dueDate: z.iso.datetime({ offset: true }).nullable(),
+});
+
+/** タスク作成の入力。未指定の項目は既定値で補う */
+export const createTaskSchema = taskFieldsSchema.extend({
+  description: taskFieldsSchema.shape.description.default(''),
+  status: taskFieldsSchema.shape.status.default('todo'),
+  priority: taskFieldsSchema.shape.priority.default('medium'),
+  dueDate: taskFieldsSchema.shape.dueDate.default(null),
 });
 export type CreateTaskInput = z.infer<typeof createTaskSchema>;
 
-/** タスク更新（部分更新） */
-export const updateTaskSchema = createTaskSchema.partial();
+/** タスク更新（部分更新）。未指定の項目は undefined のままで、変更しないことを表す */
+export const updateTaskSchema = taskFieldsSchema.partial();
 export type UpdateTaskInput = z.infer<typeof updateTaskSchema>;
 
 /**

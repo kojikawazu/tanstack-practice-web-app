@@ -30,7 +30,7 @@
 - モノレポ土台（pnpm workspaces + Turborepo / packages: config・shared・db、apps: api・web）
 - packages/shared: Zod スキーマ + 型（front/api 共有）
 - packages/db: Drizzle スキーマ（users/sessions/tasks）・マイグレーション・seed（5000件）
-- apps/api: Hono + セッション Cookie 認証 + タスク CRUD（カーソルページング）。Vitest 統合 11 件
+- apps/api: Hono + セッション Cookie 認証 + タスク CRUD（カーソルページング）。Vitest 統合 12 件
 - apps/web: TanStack Router/Query/Table/Virtual/Form + TailwindCSS。Vitest 9 件・Playwright E2E 2 件
 - 検証: `docker compose up` → migrate → seed → `pnpm dev` で全フロー動作確認済み
 

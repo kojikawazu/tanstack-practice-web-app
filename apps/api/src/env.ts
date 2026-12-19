@@ -28,7 +28,7 @@ const envSchema = z.object({
  */
 const parsed = envSchema.safeParse(process.env);
 if (!parsed.success) {
-  console.error('環境変数が不正です:', parsed.error.flatten().fieldErrors);
+  console.error('環境変数が不正です:', z.flattenError(parsed.error).fieldErrors);
   throw new Error('Invalid environment variables');
 }
 

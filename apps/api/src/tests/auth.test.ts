@@ -53,7 +53,8 @@ describe('auth', () => {
     expect(res.status).toBe(400);
     const body = (await res.json()) as { error: { code: string; fields?: Record<string, string[]> } };
     expect(body.error.code).toBe('VALIDATION');
-    expect(body.error.fields).toBeDefined();
+    expect(Object.keys(body.error.fields ?? {}).sort()).toEqual(['email', 'name', 'password']);
+    expect(body.error.fields?.password).toEqual(['パスワードは8文字以上で入力してください']);
   });
 
   it('準正常系: 重複メールは 409', async () => {
