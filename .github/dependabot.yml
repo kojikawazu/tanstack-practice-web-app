@@ -1,0 +1,19 @@
+# Dependabot の設定。対象はセキュリティ更新（脆弱性の修正）のみ。
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm も npm で指定する
+    directory: / # lockfile のあるルート。apps/* と packages/* も対象になる
+    schedule:
+      interval: weekly # 必須項目。定期更新の間隔で、セキュリティ更新には影響しない
+    # 0 = 定期的なバージョン更新の PR を作らない（セキュリティ更新の PR は作られる）
+    open-pull-requests-limit: 0
+    groups:
+      # minor / patch は 1 つの PR にまとめる。
+      # major は破壊的変更を個別に確認するため、まとめずに別々の PR にする。
+      security-minor-patch:
+        applies-to: security-updates
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch

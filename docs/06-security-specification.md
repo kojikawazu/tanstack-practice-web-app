@@ -57,3 +57,4 @@
 | IDOR | サーバー側で `user_id` を突合（[認可](#認可権限制御)参照） |
 | ブルートフォース | ログイン試行のレート制限を検討 |
 | CORS | `CORS_ORIGIN` で許可オリジンを限定し、credentials を許可 |
+| 依存パッケージの脆弱性 | Dependabot のセキュリティ更新（[`.github/dependabot.yml`](../.github/dependabot.yml)）。minor / patch は 1 つの PR にまとめ、major は破壊的変更を確認するため個別の PR にする |
