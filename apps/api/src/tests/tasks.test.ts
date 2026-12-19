@@ -44,6 +44,28 @@ describe('tasks', () => {
     expect(gone.status).toBe(404);
   });
 
+  it('正常系: 部分更新は指定していない項目を変更しない', async () => {
+    const { cookie } = await registerAndGetCookie();
+    const dueDate = '2026-12-31T00:00:00.000Z';
+    const created = await createTask(cookie, { description: '牛乳と卵', dueDate });
+    const task = (await created.json()) as TaskDto;
+
+    const patched = await app.request(`/api/tasks/${task.id}`, {
+      method: 'PATCH',
+      headers: jsonHeaders(cookie),
+      body: JSON.stringify({ status: 'done' }),
+    });
+    expect(patched.status).toBe(200);
+    // スキーマの既定値（'' / 'medium' / null）で上書きされないこと
+    expect((await patched.json()) as TaskDto).toMatchObject({
+      title: 'テストタスク',
+      description: '牛乳と卵',
+      status: 'done',
+      priority: 'high',
+      dueDate,
+    });
+  });
+
   it('正常系: 一覧はカーソルページングを返す', async () => {
     const { cookie } = await registerAndGetCookie();
     for (let i = 0; i < 3; i++) await createTask(cookie, { title: `task-${i}` });
